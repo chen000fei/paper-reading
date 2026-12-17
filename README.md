@@ -14,6 +14,6 @@ Paper reading notes and reproduction code, organized by research direction.
 
 ## How to read the notes
 
-The notes are written in [Obsidian](https://obsidian.md). The required configuration is in `.obsidian/`: download the whole repo and open it as a vault.
+The notes are written in [Obsidian](https://obsidian.md), with the required configuration in `.obsidian/`, so you can download the whole repo and open it as a vault.
 
-笔记用 Obsidian 写成。所需配置在 `.obsidian/` 里：下载整个仓库并作为 vault 打开即可。
+笔记用 Obsidian 写成，所需配置在 `.obsidian/` 里，因此下载整个仓库并作为 vault 打开即可。
