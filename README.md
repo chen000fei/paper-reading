@@ -14,11 +14,6 @@ Paper reading notes and reproduction code, organized by research direction.
 
 ## How to read the notes
 
-The notes are written in [Obsidian](https://obsidian.md). Links to highlighted passages
-(`[[paper.pdf#page=…&selection=…]]`) use the [PDF++](https://github.com/RyotaUshio/obsidian-pdf-plus)
-plugin, and the flowcharts (`*.excalidraw.md`) use the
-[Excalidraw](https://github.com/zsviczian/obsidian-excalidraw-plugin) plugin.
-GitHub shows these as plain text; clone the repo and open it as an Obsidian vault
-with both plugins installed to get working links and rendered diagrams.
+The notes are written in [Obsidian](https://obsidian.md). The required configuration is in `.obsidian/`: download the whole repo and open it as a vault.
 
-Papers are copyright of their authors; see each arXiv page for its license.
+笔记用 Obsidian 写成，所需配置在 `.obsidian/` 里：下载整个仓库，用 Obsidian 作为 vault 打开即可。
