@@ -1,0 +1,10 @@
+{
+  "showRibbon": false,
+  "theme": "moonstone",
+  "enabledCssSnippets": [
+    "tree-callout",
+    "since-2023-callout",
+    "claude-callout"
+  ],
+  "cssTheme": ""
+}
