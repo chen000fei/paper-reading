@@ -14,6 +14,6 @@ Paper reading notes and reproduction code, organized by research direction.
 
 ## How to read the notes
 
-The notes are written in [Obsidian](https://obsidian.md), with the required configuration in `.obsidian/`, so you can download the whole repository, open Obsidian, click the vault name in the bottom-left corner, choose **Manage vaults**, then **Open folder as vault**, and select the downloaded folder.
+The notes are written in [Obsidian](https://obsidian.md), with the required configuration in `.obsidian/`, so you can download the whole repository and open it as a vault.
 
-笔记用 Obsidian 写成，所需配置在 `.obsidian/` 里，因此下载整个仓库，打开 Obsidian，点击左下角的库名，选择 **Manage vaults**，再选 **Open folder as vault**，并选中下载的文件夹即可。
+笔记用 Obsidian 写成，所需配置在 `.obsidian/` 里，因此下载整个仓库并作为 vault 打开即可。
