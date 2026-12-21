@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="226" viewBox="0 0 1080 226" role="img" aria-label="在线阅读 · Open Reader">
+<defs>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="#287d77" opacity=".23"/></pattern>
+ <linearGradient id="wave" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#519b9b"/><stop offset=".5" stop-color="#04685f"/><stop offset="1" stop-color="#235577"/></linearGradient>
+ <g id="ball"><ellipse rx="186" ry="64" stroke-width="1.15"/></g>
+</defs>
+<rect width="1080" height="226" rx="14" fill="#e7f2eb"/>
+<rect x="520" width="560" height="226" fill="url(#grid)"/>
+<g fill="none" stroke="url(#wave)" transform="translate(815 112) rotate(-17)">
+<use href="#ball" transform="rotate(0) scale(1 1)" opacity=".59"/>
+<use href="#ball" transform="rotate(5.294) scale(1 1.0397338661590123)" opacity=".59"/>
+<use href="#ball" transform="rotate(10.588) scale(1 1.0778836684617301)" opacity=".59"/>
+<use href="#ball" transform="rotate(15.881999999999998) scale(1 1.112928494679007)" opacity=".59"/>
+<use href="#ball" transform="rotate(21.176) scale(1 1.1434712181799045)" opacity=".59"/>
+<use href="#ball" transform="rotate(26.47) scale(1 1.1682941969615794)" opacity=".59"/>
+<use href="#ball" transform="rotate(31.763999999999996) scale(1 1.1864078171934453)" opacity=".59"/>
+<use href="#ball" transform="rotate(37.058) scale(1 1.197089945997692)" opacity=".59"/>
+<use href="#ball" transform="rotate(42.352) scale(1 1.199914720608301)" opacity=".59"/>
+<use href="#ball" transform="rotate(47.645999999999994) scale(1 1.194769526175639)" opacity=".59"/>
+<use href="#ball" transform="rotate(52.94) scale(1 1.1818594853651363)" opacity=".59"/>
+<use href="#ball" transform="rotate(58.233999999999995) scale(1 1.161699280763918)" opacity=".59"/>
+<use href="#ball" transform="rotate(63.52799999999999) scale(1 1.1350926361102303)" opacity=".59"/>
+<use href="#ball" transform="rotate(68.82199999999999) scale(1 1.1031002743642928)" opacity=".59"/>
+<use href="#ball" transform="rotate(74.116) scale(1 1.066997630031181)" opacity=".59"/>
+<use href="#ball" transform="rotate(79.41) scale(1 1.0282240016119735)" opacity=".59"/>
+<use href="#ball" transform="rotate(84.704) scale(1 0.9883251713144839)" opacity=".59"/>
+<use href="#ball" transform="rotate(89.99799999999999) scale(1 0.9488917795946338)" opacity=".59"/>
+<use href="#ball" transform="rotate(95.29199999999999) scale(1 0.9114959113410295)" opacity=".59"/>
+<use href="#ball" transform="rotate(100.586) scale(1 0.8776284218114562)" opacity=".59"/>
+<use href="#ball" transform="rotate(105.88) scale(1 0.8486395009384143)" opacity=".59"/>
+<use href="#ball" transform="rotate(111.17399999999999) scale(1 0.8256848455172824)" opacity=".59"/>
+<use href="#ball" transform="rotate(116.46799999999999) scale(1 0.8096795852220968)" opacity=".59"/>
+<use href="#ball" transform="rotate(121.76199999999999) scale(1 0.8012617992733071)" opacity=".59"/>
+<use href="#ball" transform="rotate(127.05599999999998) scale(1 0.8007670782328319)" opacity=".59"/>
+<use href="#ball" transform="rotate(132.35) scale(1 0.8082151450673722)" opacity=".59"/>
+<use href="#ball" transform="rotate(137.64399999999998) scale(1 0.8233090688559693)" opacity=".59"/>
+<use href="#ball" transform="rotate(142.938) scale(1 0.8454471024888026)" opacity=".59"/>
+<use href="#ball" transform="rotate(148.232) scale(1 0.8737466724255356)" opacity=".59"/>
+<use href="#ball" transform="rotate(153.52599999999998) scale(1 0.9070795641172485)" opacity=".59"/>
+<use href="#ball" transform="rotate(158.82) scale(1 0.9441169003602148)" opacity=".59"/>
+<use href="#ball" transform="rotate(164.11399999999998) scale(1 0.9833821194365007)" opacity=".59"/>
+<use href="#ball" transform="rotate(169.408) scale(1 1.0233098409700987)" opacity=".59"/>
+<use href="#ball" transform="rotate(174.702) scale(1 1.0623082727026756)" opacity=".59"/>
+</g>
+<g fill="none" stroke="#14685f"><ellipse transform="translate(814 112) rotate(14)" rx="244" ry="62" stroke-dasharray="4 5"/><path d="M804 112h20M814 102v20"/></g>
+<g stroke="#e7f2eb" stroke-width="3"><circle cx="585" cy="56" r="8" fill="#116e69"/><circle cx="1018" cy="196" r="11" fill="#d87d46"/><circle cx="914" cy="46" r="7" fill="#213f5b"/></g>
+<g font-family="Arial, sans-serif">
+<text x="48" y="52" font-size="15" font-weight="600" letter-spacing="3.2" fill="#126c61">PAPER READING</text>
+<text x="46" y="113" font-family="Georgia, serif" font-size="46" fill="#192b35">Online Reader</text>
+<rect x="47" y="144" width="192" height="48" rx="8" fill="#096d65"/>
+<text x="70" y="175" font-size="20" font-weight="600" fill="white">在线阅读</text>
+<path d="M183 168h31m-10-10 10 10-10 10" stroke="#fff" fill="none" stroke-width="2.6"/>
+</g></svg>
