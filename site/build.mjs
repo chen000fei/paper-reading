@@ -18,6 +18,17 @@ function files(folder=''){
 }
 const list=files(), drawings=list.filter(p=>/\.excalidraw(\.md)?$/i.test(p)), notes=list.filter(p=>/\.md$/i.test(p)&&!drawings.includes(p));
 const papers=[], ids=new Set(),used=new Set();
+// Export only the named swatches used by PDF++ text links.
+const colors={};
+const config='.obsidian/plugins/pdf-plus/data.json';
+if(fs.existsSync(config)){
+ try{
+  const swatches=JSON.parse(text(config)).colors||{};
+  for(const [key,value] of Object.entries(swatches)){
+   if(typeof value==='string'&&/^#[a-f0-9]{6}$/i.test(value))colors[key.toLowerCase()]=value;
+  }
+ }catch{console.warn('Could not read the PDF++ palette, using yellow.')}
+}
 for(const pdf of list.filter(p=>/\.pdf$/i.test(p))){
  const stem=pdf.slice(0,-4),file=path.basename(stem),arxiv=file.match(/^(\d{4}\.\d{4,5})(?:v\d+)?\s+/)?.[1];
  const same=notes.filter(n=>path.dirname(n)===path.dirname(pdf));
@@ -49,7 +60,7 @@ for(const p of papers){
    catch(e){console.warn(file,e.message);}
  }
  p.diagrams=Object.keys(diagrams).length;
- write(p.id+'.json',JSON.stringify({raw,diagrams}));
+ write(p.id+'.json',JSON.stringify({raw,diagrams,colors}));
 }
 write('papers.json',JSON.stringify(papers));
 for(const file of ['index.html','reader.js','reader.css','cover.svg','gpt.webp','Claude-callout.css','GPT-callout.css','Gemini-callout.css','QA-logos.css'])fs.copyFileSync('site/'+file,root+'/'+file);

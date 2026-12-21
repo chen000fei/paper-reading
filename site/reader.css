@@ -50,8 +50,13 @@ h1{font:600 clamp(38px,4vw,55px)/1.2 "Songti SC","STSong",serif;letter-spacing:2
 #notes .tools{padding:0 22px;gap:16px;justify-content:space-between}
 #toc{min-width:0;flex:1;max-width:65%;text-overflow:ellipsis;overflow:hidden;color:var(--muted)}
 #scroll,#content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
-#scroll{background:var(--tray);padding:14px}
-#sheet{margin:auto;position:relative;max-width:none;box-shadow:0 2px 6px #0001}
+#scroll{background:var(--tray);padding:14px;position:relative;overflow-anchor:none;scrollbar-gutter:stable}
+.pdf-page{margin:auto;position:relative;overflow:hidden;background:#fff;box-shadow:0 2px 6px #0002;isolation:isolate}
+.pdf-page+.pdf-page{margin-top:14px}
+.pdf-page>canvas{display:block;width:100%;height:100%}
+.pdf-marks{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
+.pdf-mark{opacity:.43}
+.pdf-mark i{position:absolute;background:var(--ink);border-radius:1px}
 .textLayer{position:absolute;inset:0;overflow:hidden;line-height:1;white-space:pre;--min-font-size:1;--text-scale-factor:calc(var(--total-scale-factor)*var(--min-font-size));text-size-adjust:none}
 .textLayer :is(span,br){position:absolute;color:transparent;cursor:text;transform-origin:0 0;white-space:pre}
 .textLayer .markedContent{display:contents}
@@ -96,4 +101,3 @@ html:has(#reader:not([hidden])),body:has(#reader:not([hidden])){overflow:clip;he
 #content .callout[data-callout]::after{top:clamp(28px,calc(100% - 466px),140px)}
 #content .callout-content a[href^="#ref-"]{color:inherit;text-underline-offset:2px}
 #content li[id]{scroll-margin-top:12px}
-#sheet>canvas{display:block;width:100%}
