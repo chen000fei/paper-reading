@@ -1,4 +1,4 @@
-# Local state and credentials / 本机状态与凭据
+# Local state and credentials
 .DS_Store
 workspace*.json
 *.bak

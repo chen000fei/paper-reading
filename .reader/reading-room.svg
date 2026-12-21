@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="199.2" viewBox="0 0 1080 199.2" role="img" aria-label="Online Reader · 在线阅读">
-<title>Online Reader · 在线阅读</title>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="199.2" viewBox="0 0 1080 199.2" role="img" aria-label="Online Reader">
+<title>Online Reader</title>
 <defs><clipPath id="frame"><rect width="1080" height="199.2" rx="16"/></clipPath></defs>
 <g clip-path="url(#frame)">
 <rect width="1080" height="199.2" fill="#e5f1eb"/>
@@ -9,6 +9,6 @@
 <text x="48" y="43" font-size="15" font-weight="600" letter-spacing="3.2" fill="#126c61">PAPER READING</text>
 <text x="45" y="103" font-family="Georgia, serif" font-size="50" fill="#192b35">Online Reader</text>
 <rect x="47" y="126" width="190" height="46" rx="8" fill="#096d65"/>
-<text x="70" y="156" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="600" fill="white">在线阅读</text>
+<text x="64" y="156" font-size="19" font-weight="600" fill="white">Read online</text>
 <path d="M182 149h30m-10-10 10 10-10 10" stroke="#fff" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 </g></svg>

@@ -108,9 +108,9 @@ if(npm){
 }
 const start='<!-- reader:start -->',end='<!-- reader:end -->';
 const table=[start,''];
-const groupNames=new Map([['Quantum machine learning','Quantum Machine Learning · 量子机器学习'],['Papers','Papers · 论文']]);
+const groupNames=new Map([['Quantum machine learning','Quantum Machine Learning'],['Papers','Papers']]);
 for(const group of new Set(papers.map(p=>p.group))){
- table.push('## '+md(groupNames.get(group)??group),'','Paper · 论文 | Read online · 在线阅读 | Source files · 源文件','--- | --- | ---');
+ table.push('## '+md(groupNames.get(group)??group),'','Paper | Read online | Source files','--- | --- | ---');
  for(const p of papers.filter(p=>p.group===group)){
   const paper=(p.arxiv?'['+p.arxiv+'](https://arxiv.org/abs/'+p.arxiv+') · ':'')+md(p.title);
   const label=p.note&&p.pdf?'Side by side':p.note?'Read notes':'Read PDF';
