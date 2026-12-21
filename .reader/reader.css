@@ -76,8 +76,12 @@ h1{font:600 clamp(38px,4vw,55px)/1.2 "Songti SC","STSong",serif;letter-spacing:2
 .callout-icon svg{display:block;width:21px;height:21px}.callout-content a{text-decoration:underline;text-underline-offset:3px}
 #content .callout blockquote{background:rgba(var(--callout-color),.09);border-color:currentColor;padding:9px 13px}
 #content .callout blockquote blockquote{background:none;border:0;padding:0}
-#content .callout[data-callout=claude]{--claude-ink:166,73,43}
-.theme-dark #content .callout[data-callout=claude]{--claude-ink:255,180,147}
+#content .callout{--text-normal:var(--fg)}
+#content details.callout>summary{cursor:pointer;list-style:none}
+#content details.callout>summary::-webkit-details-marker{display:none}
+#content details.callout>summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+#content details.callout[open]>summary::after{transform:rotate(45deg)}
+#content details.callout:not([open])::after{display:none}
 #content [id]:target{background:var(--pale)}
 #tabs{display:none}
 dialog{background:var(--panel);color:var(--fg);padding:0 20px 20px;max-width:96vw;max-height:94dvh;border:none;border-radius:12px}
@@ -98,6 +102,5 @@ html:has(#reader:not([hidden])),body:has(#reader:not([hidden])){overflow:clip;he
 #content blockquote[data-color]>p:first-child{display:flex;align-items:baseline;gap:8px;line-height:1.55}
 #content blockquote[data-color]>p:first-child>strong{flex:none}
 #content blockquote[data-color]>p:first-child>a{display:block;flex:1}
-#content .callout[data-callout]::after{top:clamp(28px,calc(100% - 466px),140px)}
 #content .callout-content a[href^="#ref-"]{color:inherit;text-underline-offset:2px}
 #content li[id]{scroll-margin-top:12px}

@@ -345,10 +345,11 @@ function notes(p,data,all){
  for(const quote of Array.from(content.querySelectorAll('blockquote')).reverse()){
   const line=quote.firstElementChild,txt=line?.firstChild;
   if(!txt||txt.nodeType!==3)continue;
-  const m=txt.data.match(/^\[!(gpt|gemini|claude|pdf)(?:\|([^\]]+))?\][+-]?\s*/i);if(!m)continue;
+  const m=txt.data.match(/^\[!(gpt|gemini|claude|pdf)(?:\|([^\]]+))?\]([+-]?)[ \t]*/i);if(!m)continue;
   const kind=m[1].toLowerCase();txt.data=txt.data.slice(m[0].length);
   if(kind==='pdf'){quote.dataset.color=m[2]||'';line.prepend(make('strong','','PDF · '));continue;}
-  const card=make('section','callout'),title=make('div','callout-title'),icon=make('div','callout-icon'),body=make('div','callout-content');
+  const fold=m[3],card=make(fold?'details':'section','callout'),title=make(fold?'summary':'div','callout-title'),icon=make('div','callout-icon'),body=make('div','callout-content');
+  if(fold)card.open=fold==='+';
   icon.append(document.createElementNS('http://www.w3.org/2000/svg','svg'));
   const [label,...rest]=txt.data.split('\n');title.append(icon,document.createTextNode(label.trim()||'Q&A'));
   txt.data=rest.join('\n');if(!line.textContent.trim())line.remove();
@@ -400,9 +401,6 @@ async function start(){
  choose(p.pdf?'pdf':'note');if(p.pdf)pdf(p);
  if(p.note){
   $('mdFile').href=p.source;
-  for(const asset of p.styles||[]){
-   const style=make('link');style.rel='stylesheet';style.href=asset;document.head.append(style);
-  }
   try{notes(p,await json(p.data),all)}catch(e){console.error(e);$('content').textContent='笔记加载失败，请点击右上角的原稿链接。'}
  }
 }

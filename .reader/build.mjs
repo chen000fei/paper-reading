@@ -25,9 +25,13 @@ const styles=[];
 fs.mkdirSync(root,{recursive:true});
 for(const name of ['GPT-callout','Gemini-callout','Claude-callout','QA-logos']){
  const source='.obsidian/snippets/'+name+'.css';
- const asset=name+'-'+hash(text(source))+'.css';
- fs.copyFileSync(source,root+'/'+asset);
- styles.push(asset);
+ // Load the small rules with the page. Download artwork only for visible callouts.
+ styles.push(text(source).replace(/data:image\/(png|webp|svg\+xml);base64,([A-Za-z0-9+/=]{8192,})/g,(_,type,b64)=>{
+  const bytes=Buffer.from(b64,'base64');
+  const file=name+'-'+hash(bytes)+'.'+(type==='svg+xml'?'svg':type);
+  write(file,bytes);
+  return file;
+ }));
 }
 const config='.obsidian/plugins/pdf-plus/data.json';
 // Additional PDF++ selections shared without the associated draft notes.
@@ -59,7 +63,6 @@ for(const p of papers){
  p.source='https://github.com/'+repo+'/blob/main/'+enc(p.note||p.pdf);
  if(p.pdf)fs.copyFileSync(p.pdf,root+'/'+p.id+'.pdf');
  if(!p.note)continue;
- p.styles=styles;
  const dir=path.dirname(p.note), diagrams={};
  const raw=text(p.note);
  for(const [,name] of raw.matchAll(/!\[\[([^|\]]+?\.excalidraw(?:\.md)?)(?:\|[^\]]*)?\]\]/gi)){
@@ -83,8 +86,9 @@ for(const file of ['index.html','reader.js','reader.css','cover.svg'])fs.copyFil
 let html=text('.reader/index.html');
 for(const ext of ['css','js']){
  const name='reader.'+ext;
- const asset='reader-'+hash(text('.reader/'+name))+'.'+ext;
- fs.copyFileSync('.reader/'+name,root+'/'+asset);
+ const content=text('.reader/'+name)+(ext==='css'?'\n'+styles.join('\n'):'');
+ const asset='reader-'+hash(content)+'.'+ext;
+ write(asset,content);
  html=html.replace(name+'?v=4',asset);
 }
 write('index.html',html);
