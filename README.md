@@ -8,11 +8,11 @@ Paper reading notes and reproduction code, organized by research direction.
 
 ## How to read the notes · 如何阅读笔记
 
-[![Open the online reader · 打开在线阅读室](site/cover.svg)](https://chen000fei.github.io/paper-reading/)
-
 [Download the repository](https://github.com/chen000fei/paper-reading/archive/refs/heads/main.zip), unzip it and open the folder as an [Obsidian](https://obsidian.md) vault, or [read online](https://chen000fei.github.io/paper-reading/).
 
 [下载仓库](https://github.com/chen000fei/paper-reading/archive/refs/heads/main.zip)并解压，用 Obsidian 将文件夹作为仓库打开，或直接进入[在线阅读室](https://chen000fei.github.io/paper-reading/)。
+
+[![Open the online reader · 打开在线阅读室](site/cover.svg)](https://chen000fei.github.io/paper-reading/)
 
 <!-- reader:start -->
 
