@@ -62,12 +62,14 @@ if(npm){
  for(const name of ['pdfjs-dist','markdown-it','katex'])for(const f of fs.readdirSync(path.join(npm,name)).filter(f=>/^licen[cs]e/i.test(f)))copy(name+'/'+f,'licenses/'+name+'-'+f+'.txt');
 }
 const start='<!-- reader:start -->',end='<!-- reader:end -->';
-const table=[start,'','[![在线阅读 · Open reader](site/cover.svg)]('+base+')','','[**打开在线阅读室 →**]('+base+')　选择论文，点击笔记中的页码可跳转至 PDF 原文。',''];
+const table=[start,''];
+const groupNames=new Map([['Quantum machine learning','Quantum Machine Learning · 量子机器学习'],['Papers','Papers · 论文']]);
 for(const group of new Set(papers.map(p=>p.group))){
- table.push('## '+md(group),'','论文 · Paper | 在线阅读 · Read | 源文件 · Source','--- | --- | ---');
+ table.push('## '+md(groupNames.get(group)??group),'','Paper · 论文 | Read online · 在线阅读 | Source files · 源文件','--- | --- | ---');
  for(const p of papers.filter(p=>p.group===group)){
   const paper=(p.arxiv?'['+p.arxiv+'](https://arxiv.org/abs/'+p.arxiv+') · ':'')+md(p.title);
-  table.push(paper+' | ['+(p.note&&p.pdf?'双栏阅读':p.note?'阅读笔记':'阅读 PDF')+' ↗]('+base+'?paper='+p.id+') | '+[p.pdf&&'[PDF]('+enc(p.pdf)+')',p.note&&'[Markdown]('+enc(p.note)+')'].filter(Boolean).join(' · '));
+  const label=p.note&&p.pdf?'Side by side · 双栏阅读':p.note?'Read notes · 阅读笔记':'Read PDF · 阅读 PDF';
+  table.push(paper+' | ['+label+' ↗]('+base+'?paper='+p.id+') | '+[p.pdf&&'[PDF]('+enc(p.pdf)+')',p.note&&'[Markdown]('+enc(p.note)+')'].filter(Boolean).join(' · '));
  }
  table.push('');
 }
