@@ -68,6 +68,15 @@ for(const p of papers){
 }
 write('papers.json',JSON.stringify(papers));
 for(const file of ['index.html','reader.js','reader.css','cover.svg','gpt.webp','Claude-callout.css','GPT-callout.css','Gemini-callout.css','QA-logos.css'])fs.copyFileSync('site/'+file,root+'/'+file);
+// Keep the overlay's measurements and CSS in sync even with cached assets.
+let html=text('site/index.html');
+for(const ext of ['css','js']){
+ const name='reader.'+ext;
+ const asset='reader-'+hash(text('site/'+name))+'.'+ext;
+ fs.copyFileSync('site/'+name,root+'/'+asset);
+ html=html.replace(name+'?v=4',asset);
+}
+write('index.html',html);
 const npm=process.env.READER_MODULES;
 if(npm){
  const copy=(a,b)=>fs.cpSync(path.join(npm,a),path.join(root,b),{recursive:true});

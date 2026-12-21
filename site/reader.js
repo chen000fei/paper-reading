@@ -89,28 +89,66 @@ function rangesFor(slot){
   return count;
  }
  const divs=score(visible)>score(all)?visible:all;
+ const indices=new Map(all.map((el,i)=>[el,i]));
  const result=[];
  for(const mark of selected){
   const [a,b,c,d]=mark.points;
   if(!divs[a]?.firstChild||!divs[c]?.firstChild||a>c||b>divs[a].textContent.length||d>divs[c].textContent.length)continue;
-  const r=document.createRange();
-  r.setStart(divs[a].firstChild,b);r.setEnd(divs[c].firstChild,d);
-  if(!r.collapsed)result.push({r,mark});
+
+  const lines=[];
+  for(let i=a;i<=c;i++){
+   const el=divs[i],item=slot.items[indices.get(el)];
+   if(!el.firstChild||!item)continue;
+   let from=i===a?b:0,to=i===c?d:item.str.length;
+   while(from<to&&/\s/.test(item.str[from]))from++;
+   while(to>from&&/\s/.test(item.str[to-1]))to--;
+   if(from>=to)continue;
+   const box=selectionBox(slot,item,el,from,to);
+   if(!box)continue;
+   // Join adjacent fragments on a single baseline, never across columns.
+   const last=lines.at(-1);
+   if(last&&Math.abs(last.y-box.y)<.22*box.h&&box.x>=last.x&&box.x-last.right<.8*box.h)
+    last.right=Math.max(last.right,box.right);
+   else lines.push(box);
+  }
+  if(lines.length)result.push({lines,mark});
  }
  return result;
 }
+// The browser's transparent text layer can use a substitute font. Measure only
+// character fractions there. A complete line always uses the PDF's own geometry.
+function selectionBox(slot,item,el,from,to){
+ const vp=slot.viewport,tx=pdfjs.Util.transform(vp.transform,item.transform);
+ const w=item.width*vp.scale,h=Math.hypot(tx[2],tx[3]);
+ const range=document.createRange();
+ range.setStart(el.firstChild,from);range.setEnd(el.firstChild,to);
+ if(tx[0]<=0||Math.abs(tx[1])>.01||!w||!h||item.dir==='ttb'){
+  const base=slot.el.getBoundingClientRect(),r=range.getBoundingClientRect();
+  return {x:r.left-base.left,right:r.right-base.left,y:r.top-base.top,h:r.height};
+ }
+ let x=tx[4],right=x+w;
+ if(from||to<item.str.length){
+  const part=range.getBoundingClientRect();
+  range.selectNodeContents(el);
+  const full=range.getBoundingClientRect();
+  if(!full.width)return;
+  right=x+w*Math.min(1,(part.right-full.left)/full.width);
+  x+=w*Math.max(0,(part.left-full.left)/full.width);
+ }
+ return {x,right,y:tx[5]-.735*h,h:.97*h};
+}
 function paintMarks(slot){
  if(!slot.divs||!scrollBox.clientWidth)return;
- const overlay=make('div','pdf-marks'),base=slot.el.getBoundingClientRect();
+ const overlay=make('div','pdf-marks');
  overlay.setAttribute('aria-hidden','true');
- for(const {r,mark} of rangesFor(slot)){
+ for(const {lines,mark} of rangesFor(slot)){
   const group=make('div','pdf-mark');
   group.dataset.key=mark.key;
   group.style.setProperty('--ink',palette[mark.color]||'#ffd000');
-  for(const rect of r.getClientRects()){
-   if(rect.width<.2||rect.height<1)continue;
+  for(const {x,y,right,h} of lines){
+   if(right-x<.2||h<1)continue;
    const band=make('i');
-   Object.assign(band.style,{left:(rect.left-base.left)+'px',top:(rect.top-base.top)+'px',width:rect.width+'px',height:rect.height+'px',fontSize:rect.height+'px'});
+   Object.assign(band.style,{left:x+'px',top:y+'px',width:(right-x)+'px',height:h+'px',fontSize:h+'px'});
    group.append(band);
   }
   if(group.childElementCount)overlay.append(group);
@@ -153,7 +191,7 @@ $('plus').onclick=()=>layout(Math.min(3,zoom+.2));
 $('fit').onclick=()=>layout(1);
 function clearSlot(s){
  s.token++;s.task?.cancel();s.text?.cancel();
- s.task=s.text=s.divs=null;s.loaded=false;
+ s.task=s.text=s.divs=s.items=s.viewport=null;s.loaded=false;
  s.el.replaceChildren();
 }
 function resizeSlot(s){
@@ -220,7 +258,10 @@ async function renderSlot(s){
   s.task=pdfPage.render({canvasContext:canvas.getContext('2d'),viewport:vp,transform:[density,0,0,density,0,0]});
   await s.task.promise;if(token!==s.token)return;
   s.task=null;
-  s.text=new pdfjs.TextLayer({textContentSource:pdfPage.streamTextContent({disableNormalization:true}),container:layer,viewport:vp});
+  const source=await pdfPage.getTextContent({disableNormalization:true});
+  if(token!==s.token)return;
+  s.items=source.items.filter(item=>typeof item.str==='string');s.viewport=vp;
+  s.text=new pdfjs.TextLayer({textContentSource:source,container:layer,viewport:vp});
   await s.text.render();if(token!==s.token)return;
   s.divs=s.text.textDivs;s.text=null;paintMarks(s);
  }catch(e){
