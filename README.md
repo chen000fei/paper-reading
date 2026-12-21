@@ -12,7 +12,7 @@ Paper reading notes and reproduction code, organized by research direction.
 
 [下载仓库](https://github.com/chen000fei/paper-reading/archive/refs/heads/main.zip)并解压，用 Obsidian 将文件夹作为仓库打开，或直接进入[在线阅读室](https://chen000fei.github.io/paper-reading/)。
 
-[![Open the online reader · 打开在线阅读室](.reader/cover.svg?v=765f3cad)](https://chen000fei.github.io/paper-reading/)
+[![Open the online reader · 打开在线阅读室](.reader/reading-room.svg)](https://chen000fei.github.io/paper-reading/)
 
 <!-- reader:start -->
 
