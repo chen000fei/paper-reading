@@ -10,17 +10,9 @@ Paper reading notes and reproduction code, organized by research direction.
 
 ## How to read the notes · 如何阅读笔记
 
-### 1. Read locally in Obsidian · 在 Obsidian 中本地阅读
+[Download the repository](https://github.com/chen000fei/paper-reading/archive/refs/heads/main.zip), unzip it and open the folder as an [Obsidian](https://obsidian.md) vault, or [read online](https://chen000fei.github.io/paper-reading/).
 
-[Download the repository as a ZIP](https://github.com/chen000fei/paper-reading/archive/refs/heads/main.zip) and extract it. In [Obsidian](https://obsidian.md), choose **Open folder as vault** and select the extracted `paper-reading-main` folder. It contains the `.obsidian/` settings and styles used by the notes.
-
-[下载整个仓库的 ZIP 压缩包](https://github.com/chen000fei/paper-reading/archive/refs/heads/main.zip)并解压。在 [Obsidian](https://obsidian.md) 中，将解压后的 `paper-reading-main` 文件夹作为仓库打开。笔记所用的配置和样式都在其中的 `.obsidian/` 目录里。
-
-### 2. Read online · 在线阅读
-
-[**Open the online reader →**](https://chen000fei.github.io/paper-reading/) or choose a paper from the table below. On a desktop, **Side by side** (双栏阅读) shows the PDF on the left and the notes on the right. Click a page reference in the notes to jump to that page in the PDF. For papers without notes, choose **Read PDF** (阅读 PDF).
-
-[**打开在线阅读室 →**](https://chen000fei.github.io/paper-reading/)，或直接从下方目录选择论文。在电脑上点击「双栏阅读」，左边是 PDF 原文，右边是笔记。点击笔记中的页码即可跳到原文对应页。暂时没有笔记的论文也可以点击「阅读 PDF」直接查看。
+[下载仓库](https://github.com/chen000fei/paper-reading/archive/refs/heads/main.zip)并解压，用 Obsidian 将文件夹作为仓库打开，或直接进入[在线阅读室](https://chen000fei.github.io/paper-reading/)。
 
 <!-- reader:start -->
 
