@@ -80,7 +80,7 @@ for(const p of papers){
  p.data=p.id+'-'+hash(data)+'.json';
  write(p.data,data);
 }
-for(const file of ['index.html','reader.js','reader.css','cover.svg'])fs.copyFileSync('.reader/'+file,root+'/'+file);
+for(const file of ['index.html','reader.js','reader.css','cover.svg','research-library-bg.webp','reading-group.webp'])fs.copyFileSync('.reader/'+file,root+'/'+file);
 // Keep the overlay's measurements and CSS in sync even with cached assets.
 let html=text('.reader/index.html');
 for(const ext of ['css','js']){
