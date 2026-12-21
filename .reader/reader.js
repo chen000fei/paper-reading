@@ -5,7 +5,7 @@ const theme=matchMedia('(prefers-color-scheme: dark)');
 function setTheme(dark){
  document.documentElement.className=dark?'theme-dark':'theme-light';
  $('theme').textContent=dark?'☼':'☾';
- $('theme').title=dark?'切换浅色模式':'切换深色模式';
+ $('theme').title=dark?'Switch to light mode':'Switch to dark mode';
 }
 let saved;try{saved=localStorage.getItem('paper-theme')}catch{}
 setTheme(saved?saved==='dark':theme.matches);
@@ -13,7 +13,7 @@ theme.onchange=()=>{if(!saved)setTheme(theme.matches)};
 $('theme').onclick=()=>{saved=document.documentElement.classList.contains('theme-dark')?'light':'dark';setTheme(saved==='dark');try{localStorage.setItem('paper-theme',saved)}catch{}};
 $('full').hidden=!document.fullscreenEnabled;
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-async function json(url){const res=await fetch(url,{cache:'no-cache'});if(!res.ok)throw Error('无法载入 '+url);return res.json();}
+async function json(url){const res=await fetch(url,{cache:'no-cache'});if(!res.ok)throw Error('Could not load '+url);return res.json();}
 function library(all){
  $('library').hidden=false;
  function fill(){
@@ -21,13 +21,13 @@ function library(all){
   const papers=all.filter(p=>[p.arxiv,p.title,p.group,p.file].join(' ').toLowerCase().includes(q));
   $('count').textContent=papers.length;
   $('items').replaceChildren();
-  if(!papers.length)$('items').textContent='没有匹配的论文，试试其他关键词。';
+  if(!papers.length)$('items').textContent='No matching papers. Try other words.';
   for(const name of new Set(papers.map(p=>p.group))){
    $('items').append(make('h3','group',name));
    for(const p of papers.filter(p=>p.group===name)){
     const row=make('a','row'+(p.note&&p.pdf?' both':''));
     row.href='?paper='+p.id;
-    row.append(make('span','ident',p.arxiv||'NOTE'),make('span','entry',p.title),make('span','read',p.note?(p.pdf?'双栏阅读  ↗':'阅读笔记  ↗'):'阅读 PDF  ↗'));
+    row.append(make('span','ident',p.arxiv||'NOTE'),make('span','entry',p.title),make('span','read',p.note?(p.pdf?'Side by side  ↗':'Read notes  ↗'):'Read PDF  ↗'));
     $('items').append(row);
    }
   }
@@ -206,7 +206,7 @@ function layout(value=zoom){
  const horizontal=(scrollBox.scrollLeft+lastWidth/2)/Math.max(1,scrollBox.scrollWidth);
  const init=!lastWidth;
  lastWidth=scrollBox.clientWidth;zoom=value;
- $('fit').textContent=Math.round(zoom*100)===100?'适宽':Math.round(zoom*100)+'%';
+ $('fit').textContent=Math.round(zoom*100)===100?'Fit width':Math.round(zoom*100)+'%';
  for(const s of slots){if(s.loaded)clearSlot(s);resizeSlot(s)}
  if(!init){
   scrollBox.scrollTop=current.offsetTop+current.offsetHeight*anchor-mid;
@@ -272,14 +272,14 @@ async function renderSlot(s){
 }
 function fallback(){
  if(frame)return;
- frame=make('iframe');frame.src=$('pdfFile').href+'#page='+page;frame.title='论文原文';
+ frame=make('iframe');frame.src=$('pdfFile').href+'#page='+page;frame.title='Original paper';
  frame.style.cssText='width:100%;height:100%;border:0';
  for(const s of slots)if(s.loaded)clearSlot(s);
  scrollBox.replaceChildren(frame);
  for(const id of ['fit','plus','minus'])$(id).hidden=true;
 }
 async function pdf(p){
- $('pdfFile').href=p.id+'.pdf';scrollBox.textContent='正在载入 PDF…';
+ $('pdfFile').href=p.id+'.pdf';scrollBox.textContent='Loading PDF…';
  try{
   pdfjs=await import('./pdf.min.mjs');
   pdfjs.GlobalWorkerOptions.workerSrc=new URL('pdf.worker.min.mjs',location.href).href;
@@ -288,7 +288,7 @@ async function pdf(p){
   const vp=(await doc.getPage(1)).getViewport({scale:1});
   for(let n=1;n<=doc.numPages;n++){
    const el=make('div','pdf-page');
-   el.setAttribute('role','group');el.setAttribute('aria-label','第 '+n+' 页');
+   el.setAttribute('role','group');el.setAttribute('aria-label','Page '+n);
    slots.push({el,n,ratio:vp.height/vp.width,token:0});
   }
   scrollBox.replaceChildren(...slots.map(s=>s.el));
@@ -366,7 +366,7 @@ function notes(p,data,all){
  $('toc').onchange=e=>{if(e.target.value)reveal($(e.target.value));e.target.value=''};
  for(const img of content.querySelectorAll('img')){
   if(!img.getAttribute('src')?.startsWith('figure-'))continue;
-  img.className='diagram';img.tabIndex=0;img.title='点击放大';img.setAttribute('role','button');
+  img.className='diagram';img.tabIndex=0;img.title='Click to enlarge';img.setAttribute('role','button');
   img.onclick=()=>{const big=$('figure').querySelector('img');big.className='diagram';big.src=img.src;big.alt=img.alt;big.onclick=()=>big.classList.toggle('large');$('figure').showModal()};
   img.onkeydown=e=>{if(e.key==='Enter')img.click()};
  }
@@ -377,7 +377,7 @@ function notes(p,data,all){
    const quote=block.querySelector('blockquote')?.textContent||'';
    mark.quote=quote.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'').slice(0,22);
   }
-  a.title='定位到第 '+mark.n+' 页的高亮原文';
+  a.title='Go to the highlighted text on page '+mark.n;
  }
  for(const s of slots)if(s.divs)paintMarks(s);
  content.onclick=e=>{
@@ -401,7 +401,7 @@ async function start(){
  choose(p.pdf?'pdf':'note');if(p.pdf)pdf(p);
  if(p.note){
   $('mdFile').href=p.source;
-  try{notes(p,await json(p.data),all)}catch(e){console.error(e);$('content').textContent='笔记加载失败，请点击右上角的原稿链接。'}
+  try{notes(p,await json(p.data),all)}catch(e){console.error(e);$('content').textContent='The notes could not be loaded. Please use the Source link at the top right.'}
  }
 }
 start().catch(e=>{$('message').hidden=false;$('message').textContent=e.message;console.error(e)});

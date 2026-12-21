@@ -1,34 +1,34 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
-<title>论文阅读室 · Paper Reading</title>
+<title>Paper Reading Room</title>
 <link rel="stylesheet" href="reader.css?v=4">
 <link rel="stylesheet" href="katex.min.css">
 <script defer src="markdown.js"></script><script defer src="katex.min.js"></script>
 <script defer src="reader.js?v=4"></script>
 </head>
 <body>
-<header><a class="brand" href="./" aria-label="返回论文目录"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M16 8Q10 4 2 6v19q8-2 14 2 6-4 14-2V6Q22 4 16 8v19"/><path d="M6 10q3-.2 6 1M6 14q3-.2 6 1M20 11q3-1.2 6-1M20 15q3-1.2 6-1"/></svg><span>Paper Reading</span></a>
-<span id="title"></span><nav><a id="source" href="https://github.com/chen000fei/paper-reading" target="_blank" rel="noopener">GitHub ↗</a><button id="theme" title="切换深浅色" aria-label="切换深浅色"></button><button id="full" title="切换全屏" aria-label="切换全屏">⛶</button></nav></header>
+<header><a class="brand" href="./" aria-label="Back to the paper list"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M16 8Q10 4 2 6v19q8-2 14 2 6-4 14-2V6Q22 4 16 8v19"/><path d="M6 10q3-.2 6 1M6 14q3-.2 6 1M20 11q3-1.2 6-1M20 15q3-1.2 6-1"/></svg><span>Paper Reading</span></a>
+<span id="title"></span><nav><a id="source" href="https://github.com/chen000fei/paper-reading" target="_blank" rel="noopener">GitHub ↗</a><button id="theme" title="Switch light/dark mode" aria-label="Switch light/dark mode"></button><button id="full" title="Toggle full screen" aria-label="Toggle full screen">⛶</button></nav></header>
 <main id="library" hidden>
-<section class="hero"><div><div class="eyebrow">RESEARCH LIBRARY</div><h1>论文阅读室</h1><p>对照原文读笔记，点击引文回到论文对应页。</p></div></section>
-<div class="filters"><h2>论文目录 <small id="count"></small></h2><label><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" placeholder="搜索标题或 arXiv 编号" aria-label="搜索论文"></label></div>
+<section class="hero"><div><div class="eyebrow">RESEARCH LIBRARY</div><h1>Paper Reading Room</h1><p>Read the notes next to the paper. Click a quote to jump to its page.</p></div></section>
+<div class="filters"><h2>Papers <small id="count"></small></h2><label><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" placeholder="Search by title or arXiv number" aria-label="Search papers"></label></div>
 <div id="items"></div>
 </main>
 <main id="reader" hidden>
-<div id="tabs"><a href="./">‹ 目录</a><button id="choosePdf">论文</button><button id="chooseNote">笔记</button></div>
+<div id="tabs"><a href="./">‹ Papers</a><button id="choosePdf">Paper</button><button id="chooseNote">Notes</button></div>
 <div id="panels">
 <section id="paper">
-<div class="tools"><button id="prev" title="上一页" aria-label="上一页">‹</button><input id="page" type="number" min="1" value="1" aria-label="页码"><span id="total"></span><button id="next" title="下一页" aria-label="下一页">›</button><i></i>
-<button id="minus" aria-label="缩小">−</button><button id="fit" title="适合宽度">适宽</button><button id="plus" aria-label="放大">＋</button><a id="pdfFile" target="_blank" rel="noopener">PDF ↗</a></div>
-<div id="scroll" tabindex="0" role="region" aria-label="PDF 连续阅读"></div></section>
-<div id="split" role="separator" aria-label="调整左右宽度" aria-orientation="vertical" aria-valuemin="28" aria-valuemax="72" aria-valuenow="50" tabindex="0"></div>
-<section id="notes"><div class="tools"><strong>阅读笔记</strong><select id="toc" aria-label="跳转到章节"><option value="">章节目录</option></select><a id="mdFile" target="_blank" rel="noopener">原稿 ↗</a></div><article id="content"></article></section>
+<div class="tools"><button id="prev" title="Previous page" aria-label="Previous page">‹</button><input id="page" type="number" min="1" value="1" aria-label="Page number"><span id="total"></span><button id="next" title="Next page" aria-label="Next page">›</button><i></i>
+<button id="minus" aria-label="Zoom out">−</button><button id="fit" title="Fit to width">Fit width</button><button id="plus" aria-label="Zoom in">＋</button><a id="pdfFile" target="_blank" rel="noopener">PDF ↗</a></div>
+<div id="scroll" tabindex="0" role="region" aria-label="PDF, continuous view"></div></section>
+<div id="split" role="separator" aria-label="Resize the two panels" aria-orientation="vertical" aria-valuemin="28" aria-valuemax="72" aria-valuenow="50" tabindex="0"></div>
+<section id="notes"><div class="tools"><strong>Reading notes</strong><select id="toc" aria-label="Jump to a section"><option value="">Sections</option></select><a id="mdFile" target="_blank" rel="noopener">Source ↗</a></div><article id="content"></article></section>
 </div></main>
-<p id="message" role="status">正在加载论文目录…</p>
-<dialog id="figure"><form method="dialog"><button aria-label="关闭大图">×</button></form><img alt="流程图大图"></dialog>
+<p id="message" role="status">Loading the paper list…</p>
+<dialog id="figure"><form method="dialog"><button aria-label="Close the large view">×</button></form><img alt="Flowchart, large view"></dialog>
 </body></html>
