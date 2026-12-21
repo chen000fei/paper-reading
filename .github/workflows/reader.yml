@@ -21,7 +21,7 @@ jobs:
       - name: Build reader
         run: |
           npm install --prefix "$RUNNER_TEMP/reader" --ignore-scripts --no-audit --no-fund --omit=optional pdfjs-dist@5.4.624 markdown-it@14.1.1 katex@0.16.22
-          READER_MODULES="$RUNNER_TEMP/reader/node_modules" node site/build.mjs
+          READER_MODULES="$RUNNER_TEMP/reader/node_modules" node .reader/build.mjs
           node --check _site/reader.js
       - uses: actions/upload-pages-artifact@v4
         with:

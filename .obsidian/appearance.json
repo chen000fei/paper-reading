@@ -4,7 +4,10 @@
   "enabledCssSnippets": [
     "tree-callout",
     "since-2023-callout",
-    "claude-callout"
+    "GPT-callout",
+    "QA-logos",
+    "Gemini-callout",
+    "Claude-callout"
   ],
   "cssTheme": ""
 }

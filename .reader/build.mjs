@@ -10,7 +10,7 @@ const md=s=>s.replace(/[\[\]<>|]/g,' ').replace(/\s+/g,' ').trim();
 const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,12);
 function files(folder=''){
  return fs.readdirSync(folder||'.',{withFileTypes:true}).flatMap(f=>{
-   if(f.name.startsWith('.')||['site','node_modules','_site','dist','vendor','build','README.md','LICENSE.md','AGENTS.md'].includes(f.name))return [];
+   if(f.name.startsWith('.')||['.reader','node_modules','_site','dist','vendor','build','README.md','LICENSE.md','AGENTS.md'].includes(f.name))return [];
    const p=path.join(folder,f.name);
    if(f.isDirectory())return files(p);
    return f.isFile()&&/\.(pdf|md|excalidraw)$/i.test(f.name)?[p]:[];
@@ -20,9 +20,18 @@ const list=files(), drawings=list.filter(p=>/\.excalidraw(\.md)?$/i.test(p)), no
 const papers=[], ids=new Set(),used=new Set();
 // Export only the named swatches used by PDF++ text links.
 const colors={};
+// Share the vault's four reader styles without publishing other vault files.
+const styles=[];
+fs.mkdirSync(root,{recursive:true});
+for(const name of ['GPT-callout','Gemini-callout','Claude-callout','QA-logos']){
+ const source='.obsidian/snippets/'+name+'.css';
+ const asset=name+'-'+hash(text(source))+'.css';
+ fs.copyFileSync(source,root+'/'+asset);
+ styles.push(asset);
+}
 const config='.obsidian/plugins/pdf-plus/data.json';
 // Additional PDF++ selections shared without the associated draft notes.
-const extraSelections=JSON.parse(text('site/selections.json'));
+const extraSelections=JSON.parse(text('.reader/selections.json'));
 if(fs.existsSync(config)){
  try{
   const swatches=JSON.parse(text(config)).colors||{};
@@ -39,7 +48,6 @@ for(const pdf of list.filter(p=>/\.pdf$/i.test(p))){
  papers.push({pdf,note,arxiv,file});
 }
 for(const note of notes.filter(n=>!used.has(n)))papers.push({note,file:path.basename(note,'.md')});
-fs.mkdirSync(root,{recursive:true});
 for(const p of papers){
  const source=p.pdf||p.note;
  p.id=p.arxiv||hash(source);
@@ -51,6 +59,7 @@ for(const p of papers){
  p.source='https://github.com/'+repo+'/blob/main/'+enc(p.note||p.pdf);
  if(p.pdf)fs.copyFileSync(p.pdf,root+'/'+p.id+'.pdf');
  if(!p.note)continue;
+ p.styles=styles;
  const dir=path.dirname(p.note), diagrams={};
  const raw=text(p.note);
  for(const [,name] of raw.matchAll(/!\[\[([^|\]]+?\.excalidraw(?:\.md)?)(?:\|[^\]]*)?\]\]/gi)){
@@ -64,16 +73,18 @@ for(const p of papers){
  p.diagrams=Object.keys(diagrams).length;
  const extra=extraSelections[p.id];
  const selections=extra&&p.pdf&&extra.pdf===createHash('sha256').update(fs.readFileSync(p.pdf)).digest('hex')?extra.selections:[];
- write(p.id+'.json',JSON.stringify({raw,diagrams,colors,selections}));
+ const data=JSON.stringify({raw,diagrams,colors,selections});
+ p.data=p.id+'-'+hash(data)+'.json';
+ write(p.data,data);
 }
 write('papers.json',JSON.stringify(papers));
-for(const file of ['index.html','reader.js','reader.css','cover.svg','gpt.webp','Claude-callout.css','GPT-callout.css','Gemini-callout.css','QA-logos.css'])fs.copyFileSync('site/'+file,root+'/'+file);
+for(const file of ['index.html','reader.js','reader.css','cover.svg'])fs.copyFileSync('.reader/'+file,root+'/'+file);
 // Keep the overlay's measurements and CSS in sync even with cached assets.
-let html=text('site/index.html');
+let html=text('.reader/index.html');
 for(const ext of ['css','js']){
  const name='reader.'+ext;
- const asset='reader-'+hash(text('site/'+name))+'.'+ext;
- fs.copyFileSync('site/'+name,root+'/'+asset);
+ const asset='reader-'+hash(text('.reader/'+name))+'.'+ext;
+ fs.copyFileSync('.reader/'+name,root+'/'+asset);
  html=html.replace(name+'?v=4',asset);
 }
 write('index.html',html);

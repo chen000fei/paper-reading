@@ -306,7 +306,7 @@ function jump(key){
 }
 
 function notes(p,data,all){
- palette={yellow:'#ffd000',red:'#ea5252',note:'#086ddd',important:'#bb61e5',green:'#3fb950',claude:'#d97757',...data.colors};
+ palette=data.colors||{};
  for(const selection of data.selections||[])reference(p.pdf+'#'+selection,p);
  const content=$('content'),math=[];
  const reveal=el=>{if(el)content.scrollTop+=el.getBoundingClientRect().top-content.getBoundingClientRect().top-12};
@@ -400,10 +400,10 @@ async function start(){
  choose(p.pdf?'pdf':'note');if(p.pdf)pdf(p);
  if(p.note){
   $('mdFile').href=p.source;
-  for(const name of ['GPT-callout','Gemini-callout','Claude-callout','QA-logos']){
-   const style=make('link');style.rel='stylesheet';style.href=name+'.css';document.head.append(style);
+  for(const asset of p.styles||[]){
+   const style=make('link');style.rel='stylesheet';style.href=asset;document.head.append(style);
   }
-  try{notes(p,await json(p.id+'.json?v=4'),all)}catch(e){console.error(e);$('content').textContent='笔记加载失败，请点击右上角的原稿链接。'}
+  try{notes(p,await json(p.data),all)}catch(e){console.error(e);$('content').textContent='笔记加载失败，请点击右上角的原稿链接。'}
  }
 }
 start().catch(e=>{$('message').hidden=false;$('message').textContent=e.message;console.error(e)});

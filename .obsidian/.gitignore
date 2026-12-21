@@ -1,0 +1,7 @@
+# Local state and credentials / 本机状态与凭据
+.DS_Store
+workspace*.json
+*.bak
+*.log
+/plugins/mcp-tools-istefox/
+/plugins/realclaudian/data.json
