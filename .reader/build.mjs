@@ -80,7 +80,6 @@ for(const p of papers){
  p.data=p.id+'-'+hash(data)+'.json';
  write(p.data,data);
 }
-write('papers.json',JSON.stringify(papers));
 for(const file of ['index.html','reader.js','reader.css','cover.svg'])fs.copyFileSync('.reader/'+file,root+'/'+file);
 // Keep the overlay's measurements and CSS in sync even with cached assets.
 let html=text('.reader/index.html');
@@ -89,8 +88,11 @@ for(const ext of ['css','js']){
  const content=text('.reader/'+name)+(ext==='css'?'\n'+styles.join('\n'):'');
  const asset='reader-'+hash(content)+'.'+ext;
  write(asset,content);
+ // Cached readers still discover the callout stylesheet via the catalog.
+ if(ext==='css')for(const p of papers)if(p.note)p.styles=[asset];
  html=html.replace(name+'?v=4',asset);
 }
+write('papers.json',JSON.stringify(papers));
 write('index.html',html);
 const npm=process.env.READER_MODULES;
 if(npm){
