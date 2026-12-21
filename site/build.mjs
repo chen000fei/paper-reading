@@ -68,7 +68,7 @@ for(const group of new Set(papers.map(p=>p.group))){
  table.push('## '+md(groupNames.get(group)??group),'','Paper · 论文 | Read online · 在线阅读 | Source files · 源文件','--- | --- | ---');
  for(const p of papers.filter(p=>p.group===group)){
   const paper=(p.arxiv?'['+p.arxiv+'](https://arxiv.org/abs/'+p.arxiv+') · ':'')+md(p.title);
-  const label=p.note&&p.pdf?'Side by side · 双栏阅读':p.note?'Read notes · 阅读笔记':'Read PDF · 阅读 PDF';
+  const label=p.note&&p.pdf?'Side by side':p.note?'Read notes':'Read PDF';
   table.push(paper+' | ['+label+' ↗]('+base+'?paper='+p.id+') | '+[p.pdf&&'[PDF]('+enc(p.pdf)+')',p.note&&'[Markdown]('+enc(p.note)+')'].filter(Boolean).join(' · '));
  }
  table.push('');
