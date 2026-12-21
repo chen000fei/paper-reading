@@ -69,8 +69,12 @@ for(const p of papers){
    const match=drawings.filter(d=>d===name||d===name+'.md'||d.endsWith('/'+name)||d.endsWith('/'+name+'.md'));
    const file=match.find(d=>d.startsWith(dir+'/'))||match[0];
    if(!file){console.warn('Missing drawing',name);continue;}
-   const filename='figure-'+hash(file)+'.svg';
-   try{write(filename,diagram(text(file)));diagrams[name]=filename;}
+   try{
+    const svg=diagram(text(file));
+    const filename='figure-'+hash(svg)+'.svg';
+    write(filename,svg);
+    diagrams[name]=filename;
+   }
    catch(e){console.warn(file,e.message);}
  }
  p.diagrams=Object.keys(diagrams).length;

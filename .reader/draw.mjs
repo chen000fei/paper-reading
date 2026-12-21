@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+
 // Excalidraw's compressed-json block stores dictionary codes, low bit first.
 function unpack(s) {
   const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
@@ -32,6 +34,24 @@ export function elements(source){
 }
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const color=c=>/^#[\da-f]{3,8}$/i.test(c)?c:'none';
+// An SVG viewed through <img> cannot inherit fonts from the reader page.
+// Keep Excalidraw's original Virgil face and its license in the SVG itself.
+const virgil=readFileSync(new URL('./fonts/Virgil-Regular.woff2',import.meta.url)).toString('base64');
+const license=readFileSync(new URL('./fonts/Virgil-LICENSE.txt',import.meta.url),'utf8');
+const virgilDefs='<metadata>'+esc(license)+'</metadata><defs><style>@font-face{font-family:Virgil;src:url(data:font/woff2;base64,'+virgil+') format("woff2");font-style:normal;font-weight:400}</style></defs>';
+
+function renderText(e,W,c){
+ const anchor=({center:'middle',right:'end'})[e.textAlign]||'start';
+ const x=anchor==='middle'?W/2:anchor==='end'?W:0;
+ const size=+e.fontSize, lineHeight=size*(+e.lineHeight||1.25);
+ const hand=e.fontFamily===1;
+ // Virgil has an ascender of 886 and a descender of -374 per 1000 em.
+ // Center its font metrics in the stored line box, as Excalidraw does.
+ const baseline=hand?(lineHeight+size*(886-374)/1000)/2:size*.94;
+ const family=hand?'Virgil, Arial, sans-serif':e.fontFamily===3?'Cascadia, monospace':'Arial, sans-serif';
+ return '<g font-family="'+family+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'" xml:space="preserve">'+
+   e.text.split('\n').map((line,i)=>'<text x="'+x+'" y="'+(baseline+i*lineHeight)+'">'+esc(line)+'</text>').join('')+'</g>';
+}
 export function diagram(source){
  const all=elements(source);
  if(!all.length)throw Error('Empty drawing');
@@ -46,8 +66,7 @@ export function diagram(source){
    else if(e.type==='ellipse')v='<ellipse cx="'+W/2+'" cy="'+H/2+'" rx="'+W/2+'" ry="'+H/2+'" '+attrs+'/>';
    else if(e.type==='diamond')v='<polygon points="'+[W/2,0,W,H/2,W/2,H,0,H/2].join(' ')+'" '+attrs+'/>';
    else if(e.type==='text'){
-     const anchor=({center:'middle',right:'end'})[e.textAlign]||'start',f=+e.fontSize;
-     v=e.text.split('\n').map((line,i)=>'<text text-anchor="'+anchor+'" x="'+(anchor==='middle'?W/2:anchor==='end'?W:0)+'" y="'+(f*((+e.lineHeight||1.25)*i+.94))+'" font-size="'+f+'" fill="'+c+'"'+(line.length*f*.515>W?' textLength="'+W+'" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(line)+'</text>').join('');
+     v=renderText(e,W,c);
    }else if(['line','arrow','freedraw'].includes(e.type)){
      const ps=e.points.map(p=>p.map(Number));
      v='<polyline points="'+ps.flat().join(' ')+'" '+attrs+'/>';
@@ -60,7 +79,8 @@ export function diagram(source){
    }else throw Error('Unsupported shape '+e.type);
    return '<g opacity="'+((e.opacity??100)/100)+'" transform="translate('+X+' '+Y+') rotate('+(+e.angle*180/Math.PI||0)+' '+W/2+' '+H/2+')">'+v+'</g>';
  }).join('');
- const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="'+[x,y,w,h].join(' ')+'" font-family="Trebuchet MS,Arial,sans-serif">'+body+'</svg>';
- if(/NaN|Infinity/.test(svg))throw Error('Invalid dimensions');
+ if(![x,y,w,h].every(Number.isFinite)||/="[^"]*(?:NaN|Infinity)/.test(body))throw Error('Invalid dimensions');
+ const fonts=all.some(e=>e.type==='text'&&e.fontFamily===1)?virgilDefs:'';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="'+[x,y,w,h].join(' ')+'">'+fonts+body+'</svg>';
  return svg;
 }
