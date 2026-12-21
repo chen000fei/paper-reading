@@ -52,7 +52,6 @@ h1{font:600 clamp(38px,4vw,55px)/1.2 "Songti SC","STSong",serif;letter-spacing:2
 #scroll,#content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 #scroll{background:var(--tray);padding:14px}
 #sheet{margin:auto;position:relative;max-width:none;box-shadow:0 2px 6px #0001}
-canvas{display:block;width:100%}
 .textLayer{position:absolute;inset:0;overflow:hidden;line-height:1;white-space:pre;--min-font-size:1;--text-scale-factor:calc(var(--total-scale-factor)*var(--min-font-size));text-size-adjust:none}
 .textLayer :is(span,br){position:absolute;color:transparent;cursor:text;transform-origin:0 0;white-space:pre}
 .textLayer .markedContent{display:contents}
@@ -89,3 +88,12 @@ dialog::backdrop{background:#051017bf}dialog form{position:sticky;top:0;text-ali
 #split,#panels[data-mode=pdf] #notes,#panels[data-mode=note] #paper{display:none}
 #panels.dual #paper{flex:1}#content{padding:6px 16px 100px}.callout{padding:12px}
 }
+html:has(#reader:not([hidden])),body:has(#reader:not([hidden])){overflow:clip;height:100dvh}
+#content{position:relative;contain:layout paint;scroll-padding-block:12px}
+#content blockquote[data-color]>p:first-child{display:flex;align-items:baseline;gap:8px;line-height:1.55}
+#content blockquote[data-color]>p:first-child>strong{flex:none}
+#content blockquote[data-color]>p:first-child>a{display:block;flex:1}
+#content .callout[data-callout]::after{top:clamp(28px,calc(100% - 466px),140px)}
+#content .callout-content a[href^="#ref-"]{color:inherit;text-underline-offset:2px}
+#content li[id]{scroll-margin-top:12px}
+#sheet>canvas{display:block;width:100%}

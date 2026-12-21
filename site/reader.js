@@ -112,6 +112,7 @@ function jump(n){
 }
 function notes(p,data,all){
  const content=$('content'),math=[];
+ const reveal=el=>{if(el)content.scrollTop+=el.getBoundingClientRect().top-content.getBoundingClientRect().top-12};
  const md=window.markdownit({html:false,linkify:true});
  const source=data.raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/,'').replace(/\r/g,'');
  const code=/^ {0,3}(`{3,}|~{3,})/;
@@ -164,7 +165,7 @@ function notes(p,data,all){
   el.id='section-'+$('toc').length;
   $('toc').add(new Option((el.tagName==='H3'?'　':'')+el.textContent,el.id));
  }
- $('toc').onchange=e=>{if(e.target.value)$(e.target.value)?.scrollIntoView({block:'start'});e.target.value=''};
+ $('toc').onchange=e=>{if(e.target.value)reveal($(e.target.value));e.target.value=''};
  for(const img of content.querySelectorAll('img')){
   if(!img.getAttribute('src')?.startsWith('figure-'))continue;
   img.className='diagram';img.tabIndex=0;img.title='点击放大';img.setAttribute('role','button');
@@ -174,12 +175,12 @@ function notes(p,data,all){
  content.onclick=e=>{
   const a=e.target.closest('a');if(!a)return;
   const href=a.getAttribute('href');
-  if(!href.startsWith('#'))return;
+  if(!href||!href.startsWith('#'))return;
   e.preventDefault();
   if(/^#pdf-\d+$/.test(href))return jump(+href.slice(5));
   const key=decodeURIComponent(href.slice(1));
   const el=document.getElementById(key)||Array.from(content.querySelectorAll('h1,h2,h3,h4')).find(h=>h.textContent===key);
-  if(el){el.scrollIntoView({block:'start'});el.animate([{background:'var(--pale)'},{background:'transparent'}],1400)}
+  if(el){reveal(el);el.animate([{background:'var(--pale)'},{background:'transparent'}],1400)}
  };
 }
 async function start(){
