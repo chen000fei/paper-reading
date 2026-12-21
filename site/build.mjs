@@ -21,6 +21,8 @@ const papers=[], ids=new Set(),used=new Set();
 // Export only the named swatches used by PDF++ text links.
 const colors={};
 const config='.obsidian/plugins/pdf-plus/data.json';
+// Additional PDF++ selections shared without the associated draft notes.
+const extraSelections=JSON.parse(text('site/selections.json'));
 if(fs.existsSync(config)){
  try{
   const swatches=JSON.parse(text(config)).colors||{};
@@ -60,7 +62,9 @@ for(const p of papers){
    catch(e){console.warn(file,e.message);}
  }
  p.diagrams=Object.keys(diagrams).length;
- write(p.id+'.json',JSON.stringify({raw,diagrams,colors}));
+ const extra=extraSelections[p.id];
+ const selections=extra&&p.pdf&&extra.pdf===createHash('sha256').update(fs.readFileSync(p.pdf)).digest('hex')?extra.selections:[];
+ write(p.id+'.json',JSON.stringify({raw,diagrams,colors,selections}));
 }
 write('papers.json',JSON.stringify(papers));
 for(const file of ['index.html','reader.js','reader.css','cover.svg','gpt.webp','Claude-callout.css','GPT-callout.css','Gemini-callout.css','QA-logos.css'])fs.copyFileSync('site/'+file,root+'/'+file);

@@ -13,7 +13,7 @@ theme.onchange=()=>{if(!saved)setTheme(theme.matches)};
 $('theme').onclick=()=>{saved=document.documentElement.classList.contains('theme-dark')?'light':'dark';setTheme(saved==='dark');try{localStorage.setItem('paper-theme',saved)}catch{}};
 $('full').hidden=!document.fullscreenEnabled;
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-async function json(url){const res=await fetch(url);if(!res.ok)throw Error('无法载入 '+url);return res.json();}
+async function json(url){const res=await fetch(url,{cache:'no-cache'});if(!res.ok)throw Error('无法载入 '+url);return res.json();}
 function library(all){
  $('library').hidden=false;
  function fill(){
@@ -110,7 +110,7 @@ function paintMarks(slot){
   for(const rect of r.getClientRects()){
    if(rect.width<.2||rect.height<1)continue;
    const band=make('i');
-   Object.assign(band.style,{left:(rect.left-base.left)+'px',top:(rect.top-base.top)+'px',width:rect.width+'px',height:rect.height+'px'});
+   Object.assign(band.style,{left:(rect.left-base.left)+'px',top:(rect.top-base.top)+'px',width:rect.width+'px',height:rect.height+'px',fontSize:rect.height+'px'});
    group.append(band);
   }
   if(group.childElementCount)overlay.append(group);
@@ -127,7 +127,7 @@ function focusMark(slot){
  scrollBox.scrollTop+=r.top-box.top-scrollBox.clientHeight*.28;
  if(r.left<box.left||r.right>box.right)scrollBox.scrollLeft+=r.left-box.left-24;
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-  group.animate([{opacity:1},{opacity:.43},{opacity:1},{opacity:.43}],{duration:1400});
+  group.animate([{opacity:.42},{opacity:.2}],{duration:750});
 }
 function setPage(n){
  page=n;
@@ -178,7 +178,7 @@ function layout(value=zoom){
 }
 function refresh(){
  if(frame||!slots.length||!scrollBox.clientWidth)return;
- const h=scrollBox.clientHeight,y=scrollBox.scrollTop,mid=y+h/2;
+ const h=scrollBox.clientHeight,y=scrollBox.scrollTop,mid=y+h*.28;
  let nearest=Infinity,n=page;
  const near=[];
  for(const s of slots){
@@ -265,7 +265,8 @@ function jump(key){
 }
 
 function notes(p,data,all){
- palette=data.colors||{};
+ palette={yellow:'#ffd000',red:'#ea5252',note:'#086ddd',important:'#bb61e5',green:'#3fb950',claude:'#d97757',...data.colors};
+ for(const selection of data.selections||[])reference(p.pdf+'#'+selection,p);
  const content=$('content'),math=[];
  const reveal=el=>{if(el)content.scrollTop+=el.getBoundingClientRect().top-content.getBoundingClientRect().top-12};
  const md=window.markdownit({html:false,linkify:true});
@@ -361,7 +362,7 @@ async function start(){
   for(const name of ['GPT-callout','Gemini-callout','Claude-callout','QA-logos']){
    const style=make('link');style.rel='stylesheet';style.href=name+'.css';document.head.append(style);
   }
-  try{notes(p,await json(p.id+'.json'),all)}catch(e){console.error(e);$('content').textContent='笔记加载失败，请点击右上角的原稿链接。'}
+  try{notes(p,await json(p.id+'.json?v=4'),all)}catch(e){console.error(e);$('content').textContent='笔记加载失败，请点击右上角的原稿链接。'}
  }
 }
 start().catch(e=>{$('message').hidden=false;$('message').textContent=e.message;console.error(e)});
