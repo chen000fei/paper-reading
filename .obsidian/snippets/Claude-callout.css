@@ -62,3 +62,8 @@
   mask-repeat: no-repeat;
   mask-composite: intersect;
 }
+
+/* folding: > [!claude]- Q&A starts folded, > [!claude]+ Q&A starts open.
+   A folded Claude box shows only its title line; a click on that line opens or folds it. */
+.callout[data-callout="claude" i].is-collapsible > .callout-title { cursor: pointer; }
+.callout[data-callout="claude" i].is-collapsed::after { display: none; }

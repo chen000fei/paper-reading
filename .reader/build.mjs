@@ -59,7 +59,6 @@ for(const p of papers){
  ids.add(p.id);
  p.group=source.includes('/')?source.split('/')[0]:'Papers';
  p.title=p.file.replace(/^\d{4}\.\d{4,5}(?:v\d+)?\s+/,'');
- if(p.arxiv==='2303.09491')p.title='Challenges and opportunities in quantum machine learning';
  p.source='https://github.com/'+repo+'/blob/main/'+enc(p.note||p.pdf);
  if(p.pdf)fs.copyFileSync(p.pdf,root+'/'+p.id+'.pdf');
  if(!p.note)continue;
@@ -108,7 +107,7 @@ if(npm){
 }
 const start='<!-- reader:start -->',end='<!-- reader:end -->';
 const table=[start,''];
-const groupNames=new Map([['Quantum machine learning','Quantum Machine Learning'],['Papers','Papers']]);
+const groupNames=new Map([['Quantum machine learning','Quantum Machine Learning'],['Quantum measurement','Quantum Measurement'],['Papers','Papers']]);
 for(const group of new Set(papers.map(p=>p.group))){
  table.push('## '+md(groupNames.get(group)??group),'','Paper | Read online | Source files','--- | --- | ---');
  for(const p of papers.filter(p=>p.group===group)){

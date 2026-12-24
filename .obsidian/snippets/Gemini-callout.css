@@ -62,3 +62,8 @@
   mask-repeat: no-repeat;
   mask-composite: intersect;
 }
+
+/* folding: > [!gemini]- Q&A starts folded, > [!gemini]+ Q&A starts open.
+   A folded Gemini box shows only its title line; a click on that line opens or folds it. */
+.callout[data-callout="gemini" i].is-collapsible > .callout-title { cursor: pointer; }
+.callout[data-callout="gemini" i].is-collapsed::after { display: none; }
