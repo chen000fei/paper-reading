@@ -25,7 +25,7 @@ Paper | Read online | Source files
 
 Paper | Read online | Source files
 --- | --- | ---
-[2611.14295](https://arxiv.org/abs/2611.14295) · Reading long-range information from a separable quantum record requires entangled measurements | [Read PDF ↗](https://chen000fei.github.io/paper-reading/?paper=2611.14295) | [PDF](Quantum%20measurement/2611.14295%20Reading%20long-range%20information%20from%20a%20separable%20quantum%20record%20requires%20entangled%20measurements/2611.14295%20Reading%20long-range%20information%20from%20a%20separable%20quantum%20record%20requires%20entangled%20measurements.pdf)
+[2611.14295](https://arxiv.org/abs/2611.14295) · Reading long-range information from a separable quantum record requires entangled measurements | [Side by side ↗](https://chen000fei.github.io/paper-reading/?paper=2611.14295) | [PDF](Quantum%20measurement/2611.14295%20Reading%20long-range%20information%20from%20a%20separable%20quantum%20record%20requires%20entangled%20measurements/2611.14295%20Reading%20long-range%20information%20from%20a%20separable%20quantum%20record%20requires%20entangled%20measurements.pdf) · [Markdown](Quantum%20measurement/2611.14295%20Reading%20long-range%20information%20from%20a%20separable%20quantum%20record%20requires%20entangled%20measurements/2611.14295%20Notes.md)
 
 <!-- reader:end -->
 
