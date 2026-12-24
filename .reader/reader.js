@@ -165,7 +165,7 @@ function focusMark(slot){
  scrollBox.scrollTop+=r.top-box.top-scrollBox.clientHeight*.28;
  if(r.left<box.left||r.right>box.right)scrollBox.scrollLeft+=r.left-box.left-24;
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-  group.animate([{opacity:.42},{opacity:.2}],{duration:750});
+  group.animate([{opacity:.55},{opacity:getComputedStyle(group).opacity}],{duration:750});
 }
 function setPage(n){
  page=n;
