@@ -142,7 +142,8 @@ function paintMarks(slot){
  const overlay=make('div','pdf-marks');
  overlay.setAttribute('aria-hidden','true');
  for(const {lines,mark} of rangesFor(slot)){
-  const group=make('div','pdf-mark');
+  // Links without a color (e.g. reference numbers) only flash when clicked, as in Obsidian.
+  const group=make('div',mark.color?'pdf-mark':'pdf-mark jump');
   group.dataset.key=mark.key;
   group.style.setProperty('--ink',palette[mark.color]||'#ffd000');
   for(const {x,y,right,h} of lines){
@@ -164,7 +165,9 @@ function focusMark(slot){
  const band=group.firstElementChild,box=scrollBox.getBoundingClientRect(),r=band.getBoundingClientRect();
  scrollBox.scrollTop+=r.top-box.top-scrollBox.clientHeight*.28;
  if(r.left<box.left||r.right>box.right)scrollBox.scrollLeft+=r.left-box.left-24;
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ if(group.classList.contains('jump'))
+  group.animate([{opacity:.45},{opacity:.45,offset:.8},{opacity:0}],{duration:750});
+ else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
   group.animate([{opacity:.55},{opacity:getComputedStyle(group).opacity}],{duration:750});
 }
 function setPage(n){

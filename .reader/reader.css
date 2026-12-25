@@ -65,6 +65,7 @@ h1{font:600 clamp(38px,4vw,55px)/1.2 "Songti SC","STSong",serif;letter-spacing:2
 .theme-dark .pdf-mark{opacity:.32}
 .pdf-marks{position:absolute;inset:0;pointer-events:none}
 .pdf-mark{opacity:.2}
+.pdf-mark.jump{opacity:0}
 .pdf-mark i{position:absolute;background:var(--ink);box-sizing:content-box;padding:0 .05em;margin:0 -.05em;border-radius:.1em}
 .textLayer{position:absolute;inset:0;overflow:hidden;line-height:1;white-space:pre;--min-font-size:1;--text-scale-factor:calc(var(--total-scale-factor)*var(--min-font-size));text-size-adjust:none}
 .textLayer :is(span,br){position:absolute;color:transparent;cursor:text;transform-origin:0 0;white-space:pre}
