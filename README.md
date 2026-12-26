@@ -31,4 +31,4 @@ Paper | Read online | Source files
 
 ## License
 
-The notes are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the code is licensed under the [MIT License](LICENSE). The paper PDFs are not covered by these licenses; their copyright is retained by the original authors or publishers.
+The notes are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the code is licensed under the [MIT License](LICENSE) (excluding the third-party Obsidian plugins, theme and font). The paper PDFs are not covered by these licenses; their copyright is retained by the original authors or publishers.
