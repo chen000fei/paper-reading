@@ -29,3 +29,6 @@ Paper | Read online | Source files
 
 <!-- reader:end -->
 
+## License
+
+My notes are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and my code under the [MIT License](LICENSE). The paper PDFs are not covered by these licenses; copyright remains with the original authors or publishers.
